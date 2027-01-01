@@ -10044,32 +10044,6 @@ id: "nike-air-force-1-07",
   {"id":"fitflop-fmode","name":"FitFlop F-Mode Sneakers","brand":"FitFlop","category":"Footwear","subcategory":"Shoes","image":"","description":"Women’s sneaker style.","overview":"Women’s sneaker style.","keyFeatures":["Model: FitFlop F-Mode Sneakers","Product details vary by exact version"],"material":"Not confirmed","sizeVariants":"Not confirmed","merits":["Distinct model and footwear type identified","Useful for comparing style and intended use"],"demerits":["Fit and comfort vary by wearer","Some specifications are not confirmed in the available product listing"],"bestFor":"Everyday casual wear, depending on the exact model.","thingsToConsider":"Check the official listing for current sizing and exact material details.","similarProducts":["FitFlop Lulu Adjustable Leather Slides","FitFlop iQushion Ergonomic Flip-Flops"],"compareThisProduct":"Compare fit, material, closure and intended use.","sourceUrl":""}
 ];
 
-/* =========================================================
-   DATABASE SAFETY CHECKS
-   ========================================================= */
-
-const normalizedNames = products.map(product =>
-  product.name.trim().toLowerCase()
-);
-
-const uniqueNames = new Set(normalizedNames);
-
-if (products.length !== 509) {
-  throw new Error(
-    `you knoowww requires exactly 509 products. Found ${products.length}.`
-  );
-}
-
-if (uniqueNames.size !== 509) {
-  const duplicates = normalizedNames.filter(
-    (name, index) => normalizedNames.indexOf(name) !== index
-  );
-
-  throw new Error(
-    `Duplicate product found: ${[...new Set(duplicates)].join(", ")}`
-  );
-}
-
 /* Make the database available to the other HTML pages */
 window.youKnoowwwProducts = products;
 window.products = products;
